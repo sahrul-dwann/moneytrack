@@ -1,11 +1,25 @@
-import { createBrowserRouter } from 'react-router-dom'
-import DashboardPage from '../features/dashboard/pages/DashboardPage'
+import { createBrowserRouter } from "react-router-dom";
+import AppLayout from "../components/layout/AppLayout";
+import DashboardPage from "../features/dashboard/pages/DashboardPage";
+import TransactionsPage from "../features/transactions/pages/TransactionsPage";
+import AccountsPage from "../features/accounts/pages/AccountsPage";
 
-const router = createBrowserRouter([
+export const router = createBrowserRouter([
   {
-    path: '/',
-    element: <DashboardPage />,
+    element: <AppLayout />,
+    children: [
+      {
+        path: "/",
+        element: <DashboardPage />,
+      },
+      {
+        path: "/transactions",
+        element: <TransactionsPage />,
+      },
+      {
+        path: "/accounts",
+        element: <AccountsPage />,
+      },
+    ],
   },
-])
-
-export default router
+]);
