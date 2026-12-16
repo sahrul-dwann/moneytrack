@@ -1,8 +1,10 @@
+
 import { createBrowserRouter } from "react-router-dom";
 import AppLayout from "../components/layout/AppLayout";
 import DashboardPage from "../features/dashboard/pages/DashboardPage";
 import TransactionsPage from "../features/transactions/pages/TransactionsPage";
 import AccountsPage from "../features/accounts/pages/AccountsPage";
+import BudgetsPage from "../features/budgets/pages/BudgetsPage";
 
 export const router = createBrowserRouter([
   {
@@ -19,6 +21,10 @@ export const router = createBrowserRouter([
       {
         path: "/accounts",
         element: <AccountsPage />,
+      },
+      {
+        path: "/budgets",
+        element: <BudgetsPage />,
       },
     ],
   },
