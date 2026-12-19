@@ -1,5 +1,5 @@
-
 import { useState, type ReactNode } from "react";
+
 import {
   MoneyTrackContext,
   type Account,
@@ -7,39 +7,21 @@ import {
   type Budget,
 } from "./MoneyTrackContext";
 
-const initialAccounts: Account[] = [
-  {
-    id: 1,
-    name: "BCA",
-    type: "bank",
-    balance: 5000000,
-    description: "Rekening tabungan utama",
-  },
-  {
-    id: 2,
-    name: "Dompet Tunai",
-    type: "tunai",
-    balance: 500000,
-    description: "Uang tunai sehari-hari",
-  },
-  {
-    id: 3,
-    name: "GoPay",
-    type: "dompet_digital",
-    balance: 350000,
-    description: "Dompet digital",
-  },
-];
-
 export function MoneyTrackProvider({
   children,
 }: {
   children: ReactNode;
 }) {
-  const [accounts, setAccounts] = useState<Account[]>(initialAccounts);
+  // Data rekening dimulai dalam keadaan kosong
+  const [accounts, setAccounts] = useState<Account[]>([]);
+
+  // Data transaksi dimulai dalam keadaan kosong
   const [transactions, setTransactions] = useState<Transaction[]>([]);
+
+  // Data anggaran dimulai dalam keadaan kosong
   const [budgets, setBudgets] = useState<Budget[]>([]);
 
+  // Memperbarui saldo rekening berdasarkan transaksi
   function applyBalanceChange(
     transaction: Transaction,
     reverse = false,
@@ -65,6 +47,7 @@ export function MoneyTrackProvider({
     );
   }
 
+  // Menambahkan transaksi
   function addTransaction(transaction: Transaction) {
     applyBalanceChange(transaction);
 
@@ -74,6 +57,7 @@ export function MoneyTrackProvider({
     ]);
   }
 
+  // Menghapus transaksi dan mengembalikan perubahan saldo
   function deleteTransaction(id: number) {
     const transaction = transactions.find(
       (item) => item.id === id,
@@ -88,6 +72,7 @@ export function MoneyTrackProvider({
     );
   }
 
+  // Menambahkan atau memperbarui anggaran bulanan
   function setMonthlyBudget(
     amount: number,
     month: number,
